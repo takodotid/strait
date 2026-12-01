@@ -6,10 +6,12 @@ The operator's steps to publish a release. What the workflow checks and in which
 
 ### 1. Merge
 
-Merge the release's pull request into `main`. It names the new version wherever the docs name the latest release. This command lists each place:
+Merge the release's pull request into `main`. It adds the release's section to [the changelog](../../CHANGELOG.md), and its notes to [Notes by version](upgrade.md#notes-by-version) and [Roll back](rollback.md) when the release needs them.
+
+Check: this command prints nothing. A page that names a release in a command reads it as [The latest release](../guide/install.md#the-latest-release) shows.
 
 ```sh
-git grep -nE -- '--version [0-9]|v=v[0-9]|\$v = "v|latest release' README.md docs
+git grep -nE -- '--version [0-9]|v=v[0-9]|\$v = "v[0-9]' README.md docs
 ```
 
 ### 2. Wait for CI

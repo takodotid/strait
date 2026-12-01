@@ -57,6 +57,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         items: [
             { text: "How this project is built", link: `${repository}#how-this-project-is-built` },
             { text: "Contributing", link: `${repository}#contributing` },
+            { text: "Changelog", link: `${repository}/blob/main/CHANGELOG.md` },
             { text: "License", link: `${repository}/blob/main/LICENSE` },
         ],
     },
