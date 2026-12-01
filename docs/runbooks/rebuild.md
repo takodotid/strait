@@ -4,15 +4,15 @@ Anyone can rebuild a release from its tag and compare it with what the release p
 
 ## Steps
 
-Check [What it needs](#what-it-needs) first. Run every block in the same shell and clone: the later blocks use the variable `v` and the files of the earlier ones. The examples rebuild v1.4.0. To rebuild another release, change `v` in the first line of step 1.
+Check [What it needs](#what-it-needs) first. Run every block in the same shell and clone: the later blocks use the variable `v` and the files of the earlier ones. In step 1, replace `vX.Y.Z` with the release to rebuild, such as [the latest release](../guide/install.md#the-latest-release). `v` is then read from the tag that `HEAD` carries.
 
 ### 1. Rebuild the CLI archive
 
 Clone the repository at the tag, build the archive, and print both hashes.
 
 ```sh
-v=v1.4.0
-git clone https://github.com/takodotid/strait && cd strait && git checkout "$v"
+git clone https://github.com/takodotid/strait && cd strait && git checkout vX.Y.Z
+v=$(git describe --tags --exact-match)
 make dist GOOS=linux GOARCH=amd64
 curl -fsSLO "https://github.com/takodotid/strait/releases/download/$v/SHA256SUMS"
 grep "strait_${v}_linux_amd64.tar.gz" SHA256SUMS

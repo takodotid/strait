@@ -33,12 +33,12 @@ kubectl --context site-a get sitelinks \
 
 At sites a and b: a `SitePeer` named c, and a `SiteLink` to c. At site c: a `SitePeer` and a `SiteLink` for each of a and b. The objects and their fields: [Getting started, step 3](../getting-started.md#3-join-the-sites).
 
-The example is for site a, with `site-a-c.yaml` holding the `SitePeer` c and the `SiteLink` to c. Change the context, the file names and the chart version to the site's own.
+The example is for site a, with `site-a-c.yaml` holding the `SitePeer` c and the `SiteLink` to c. Change the context and the file names to the site's own, and set `v` to the site's release: the `VERSION` that `strait status` shows.
 
 Validate:
 
 ```sh
-helm template strait oci://ghcr.io/takodotid/charts/strait --version 1.6.0 \
+helm template strait oci://ghcr.io/takodotid/charts/strait --version "${v#v}" \
   --namespace strait-system --values values-a.yaml | strait validate -f - -f site-a-c.yaml
 ```
 

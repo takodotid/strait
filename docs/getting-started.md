@@ -63,11 +63,13 @@ site:
 
 Size `gateway.resources.envoy` to the site's traffic: Envoy slows down when its node runs short of CPU ([benchmark](benchmark.md#under-cpu-contention)). Every other value is in the chart's [values.yaml](../deploy/helm/strait/values.yaml).
 
+Set `v` to the release to install, as in [Install, The latest release](./guide/install.md#the-latest-release). The commands of steps 2 and 3 use it.
+
 Dry run, which checks the rendered `Site`:
 
 ```sh
 helm template strait oci://ghcr.io/takodotid/charts/strait \
-  --version 1.6.0 \
+  --version "${v#v}" \
   --namespace strait-system --values values-a.yaml | strait validate -f -
 ```
 
@@ -76,7 +78,7 @@ Then install at both sites:
 ```sh
 for s in a b; do
   helm --kube-context site-$s install strait oci://ghcr.io/takodotid/charts/strait \
-    --version 1.6.0 \
+    --version "${v#v}" \
     --namespace strait-system --values values-$s.yaml --wait
 done
 ```
@@ -169,7 +171,7 @@ Dry run, which checks each site's objects together with its `Site`:
 ```sh
 for s in a b; do
   helm template strait oci://ghcr.io/takodotid/charts/strait \
-    --version 1.6.0 \
+    --version "${v#v}" \
     --namespace strait-system --values values-$s.yaml \
     | strait validate -f - -f site-$s.yaml
 done

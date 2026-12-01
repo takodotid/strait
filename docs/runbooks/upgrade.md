@@ -13,10 +13,10 @@ Upgrade one site at a time. Sites on different 1.x releases read each other's ob
 
 Required when a pull can take longer than the site's budget, in [How to plan](#how-to-plan). List the release's images with `helm template`. Pull each one on every node of the site, for example with `crictl pull`.
 
-Change `v` and `values-a.yaml` to the release and the site's values file.
+Replace `vX.Y.Z` with the release to upgrade to, the same at every site, and `values-a.yaml` with the site's values file. The latest release: [Install, The latest release](../guide/install.md#the-latest-release).
 
 ```sh
-v=v1.6.0
+v=vX.Y.Z
 helm template strait oci://ghcr.io/takodotid/charts/strait --version "${v#v}" --values values-a.yaml | grep 'image:' | sort -u
 ```
 
@@ -26,10 +26,10 @@ helm template strait oci://ghcr.io/takodotid/charts/strait --version "${v#v}" --
 
 Apply the release's CRDs first, then upgrade the chart with the same values. Helm installs the chart's CRDs on the first install only, and never upgrades or deletes them.
 
-Change `v`, `site-a` and `values-a.yaml` as in step 1.
+Replace `vX.Y.Z`, `site-a` and `values-a.yaml` as in step 1.
 
 ```sh
-v=v1.6.0
+v=vX.Y.Z
 curl -fsSLO "https://github.com/takodotid/strait/releases/download/$v/strait-crds.yaml"
 kubectl --context site-a apply --server-side --force-conflicts -f strait-crds.yaml
 ```

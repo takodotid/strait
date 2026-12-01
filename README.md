@@ -48,7 +48,7 @@ Install the chart and the `strait` CLI at each site: [Install](https://strait.ta
 
 ## Docs
 
-The [documentation site](https://strait.tako.id), with pages in [`docs/`](docs/): the [guide](https://strait.tako.id/guide/introduction), the [operations runbooks](https://strait.tako.id/runbooks/before-production), the [reference](https://strait.tako.id/reference/cli) and the [limitations](https://strait.tako.id/limitations). Design decisions live in the [RFCs](rfcs/), which every change follows.
+The [documentation site](https://strait.tako.id), with pages in [`docs/`](docs/): the [guide](https://strait.tako.id/guide/introduction), the [operations runbooks](https://strait.tako.id/runbooks/before-production), the [reference](https://strait.tako.id/reference/cli) and the [limitations](https://strait.tako.id/limitations). What changed in each release: [CHANGELOG.md](CHANGELOG.md). Design decisions live in the [RFCs](rfcs/), which every change follows.
 
 ## How this project is built
 
