@@ -10,6 +10,7 @@
   "schedule": ["before 6am"],
   "timezone": "Asia/Jakarta",
   "rangeStrategy": "bump",
+  "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
       "matchDatasources": ["docker"],
