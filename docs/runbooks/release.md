@@ -6,7 +6,7 @@ The operator's steps to publish a release. What the workflow checks and in which
 
 ### 1. Merge
 
-Merge the release's pull request into `main`. It adds the release's section to [the changelog](../../CHANGELOG.md), and its notes to [Notes by version](upgrade.md#notes-by-version) and [Roll back](rollback.md) when the release needs them.
+Merge the release's pull request into `main`. It adds the release's section to [the changelog](../../CHANGELOG.md), dated the day of the tag, and its notes to [Notes by version](upgrade.md#notes-by-version) and [Roll back](rollback.md) when the release needs them.
 
 Check: this command prints nothing. A page that names a release in a command reads it as [The latest release](../guide/install.md#the-latest-release) shows.
 
