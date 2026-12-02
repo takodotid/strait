@@ -2,6 +2,13 @@
 
 Newest first. Every upgrade follows the [Upgrade](docs/runbooks/upgrade.md) runbook, with the steps that a release's own note adds.
 
+## v1.6.1 (2026-12-02)
+
+[Release](https://github.com/takodotid/strait/releases/tag/v1.6.1) · [Upgrade from v1.6.0](docs/runbooks/upgrade.md#steps)
+
+- The Kubernetes client libraries are 0.37.3, and the image builds on the current `golang:1.27.4`.
+- The docs' commands read the latest release, as [The latest release](docs/guide/install.md#the-latest-release) shows.
+
 ## v1.6.0 (2026-11-24)
 
 [Release](https://github.com/takodotid/strait/releases/tag/v1.6.0) · [Upgrade from v1.5.0](docs/runbooks/upgrade.md#160) · [Roll back](docs/runbooks/rollback.md#before-160)
