@@ -7,7 +7,7 @@ runs:
       # Renovate updates VERSION only. SHA256 is the content of https://get.helm.sh/helm-<VERSION>-linux-amd64.tar.gz.sha256sum
       # (RFC0007, Limitations).
       env:
-        VERSION: v4.3.2
+        VERSION: v4.3.3
         SHA256: d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983
       run: |
         [[ $RUNNER_OS == Linux && $RUNNER_ARCH == X64 ]] || { echo "helm is pinned for Linux on amd64 only" >&2; exit 1; }
