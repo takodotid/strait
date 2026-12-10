@@ -183,7 +183,7 @@ func (s *Server) loop(ctx context.Context) {
 
 func (s *Server) callbacks() server.Callbacks {
 	return server.CallbackFuncs{
-		StreamRequestFunc: func(id int64, req *discovery.DiscoveryRequest) error {
+		StreamRequestFunc: func(_ context.Context, id int64, req *discovery.DiscoveryRequest) error {
 			s.opened(id, req.GetNode().GetId())
 			s.answered(id, req)
 			return nil
@@ -196,7 +196,7 @@ func (s *Server) callbacks() server.Callbacks {
 			}
 			s.sent[id][resp.GetTypeUrl()] = response{nonce: resp.GetNonce(), version: resp.GetVersionInfo()}
 		},
-		StreamClosedFunc: func(id int64, _ *core.Node) { s.closed(id) },
+		StreamClosedFunc: func(_ context.Context, id int64, _ *core.Node) { s.closed(id) },
 	}
 }
 
