@@ -2,6 +2,13 @@
 
 Newest first. Every upgrade follows the [Upgrade](docs/runbooks/upgrade.md) runbook, with the steps that a release's own note adds.
 
+## v1.6.2 (2026-12-10)
+
+[Release](https://github.com/takodotid/strait/releases/tag/v1.6.2) · [Upgrade from v1.6.1](docs/runbooks/upgrade.md#steps)
+
+- The `cnpg` role check connects over TLS wherever the controller runs. It sent plain text when the controller's container had `/tmp` or `/var/run/postgresql`, so a `pg_hba.conf` with only `hostssl` rules refused every check.
+- The Kubernetes client libraries are 0.37.4, go-control-plane is 0.15.0, and the image builds on `golang:1.27.5`.
+
 ## v1.6.1 (2026-12-02)
 
 [Release](https://github.com/takodotid/strait/releases/tag/v1.6.1) · [Upgrade from v1.6.0](docs/runbooks/upgrade.md#steps)
