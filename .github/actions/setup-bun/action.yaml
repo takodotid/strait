@@ -5,7 +5,7 @@ runs:
   steps:
     - shell: bash
       env:
-        VERSION: 1.4.5
+        VERSION: 1.5.0
         SHA256: 94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb
       run: |
         [[ $RUNNER_OS == Linux && $RUNNER_ARCH == X64 ]] || { echo "bun is pinned for Linux on amd64 only" >&2; exit 1; }
