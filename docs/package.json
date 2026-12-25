@@ -12,7 +12,7 @@
         "@fontsource-variable/archivo": "5.3.1",
         "@fontsource/ibm-plex-mono": "5.3.2",
         "mermaid": "12.4.1",
-        "shiki": "4.6.1",
+        "shiki": "4.8.2",
         "vitepress": "1.6.4"
     },
     "overrides": {
